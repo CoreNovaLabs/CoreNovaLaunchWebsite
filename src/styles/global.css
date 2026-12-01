@@ -3761,3 +3761,9 @@ button {
   gap: 1rem;
   flex-wrap: wrap;
 }
+
+.btn:disabled,
+.btn[disabled] {
+  opacity: 0.45;
+  cursor: not-allowed;
+}

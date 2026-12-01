@@ -1,6 +1,7 @@
 import { memo, useState } from "react";
 import { Link } from "react-router-dom";
 import { useI18n, pick } from "../i18n";
+import { deploymentHold } from "../lib/deploymentSafety";
 import { accentFor } from "../data/generated";
 import { useStars } from "../data/useAppData";
 import { useTimeAgo } from "../lib/hooks";
@@ -146,7 +147,7 @@ export const AppCard = memo(function AppCard({ app }: { app: AppCurrent }) {
       <div className="app-card__body">
         <div className="app-card__headline">
           <h3 className="app-card__name">{name}</h3>
-          <VerifiedBadge />
+          {deploymentHold(app) ? <span className="badge badge--paused">{t("deployment_paused")}</span> : <VerifiedBadge />}
         </div>
         <p className="app-card__desc">{pick(locale, app.description)}</p>
         <div className="app-card__meta">
@@ -175,7 +176,7 @@ export const AppCardVertical = memo(function AppCardVertical({ app }: { app: App
       <div className="app-card__body">
         <div className="app-card__headline">
           <h3 className="app-card__name">{name}</h3>
-          <VerifiedBadge />
+          {deploymentHold(app) ? <span className="badge badge--paused">{t("deployment_paused")}</span> : <VerifiedBadge />}
         </div>
         <p className="app-card__desc">{pick(locale, app.description)}</p>
         <div className="app-card__footer">

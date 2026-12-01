@@ -4,6 +4,7 @@ import { useApps, useStats } from "../data/useAppData";
 import { AppCardVertical, useLocalePath } from "../components/ui";
 import { HeroArt } from "../components/HeroArt";
 import { availableDeployRegions } from "../lib/deploy";
+import { deploymentHold } from "../lib/deploymentSafety";
 import { useTitle } from "../lib/hooks";
 import {
   ArrowRightIcon,
@@ -64,7 +65,13 @@ export function Home() {
       : "Deploy Open Source Apps on AWS | CoreNova Launch"
   );
 
-  const featured = apps.filter((a) => a.featured).slice(0, 5);
+  const PRIORITY_FEATURED = ["n8n", "grafana", "gitea", "ghost", "metabase", "vaultwarden", "nocodb", "portainer", "uptime-kuma"];
+  const deployableApps = apps.filter((a) => !deploymentHold(a));
+  const featured = [
+    ...PRIORITY_FEATURED.map((slug) => deployableApps.find((a) => a.app === slug)).filter((a): a is NonNullable<typeof a> => Boolean(a)),
+    ...deployableApps.filter((a) => a.featured && !PRIORITY_FEATURED.includes(a.app)),
+    ...deployableApps.filter((a) => !a.featured && !PRIORITY_FEATURED.includes(a.app)),
+  ].slice(0, 5);
   const globalRegions = availableDeployRegions("marketplace");
 
   return (
