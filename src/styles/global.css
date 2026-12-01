@@ -686,6 +686,8 @@ button {
   font-weight: var(--fw-bold);
   padding: 3px 10px;
   line-height: 1.4;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 .badge svg {
   width: 12px;
@@ -1298,6 +1300,7 @@ button {
   border-bottom-color: var(--brand);
 }
 .detail-section {
+  scroll-margin-top: 148px;
   padding-bottom: var(--space-11);
   margin-bottom: var(--space-11);
   border-bottom: 1px solid var(--border);
@@ -3692,4 +3695,69 @@ button {
   .deploy-configurator--inline .deploy-configurator__action .btn {
     max-width: none;
   }
+}
+
+/* --------- Multi-region selects & Marketplace callout boxes (v2) --------- */
+.config-select__control {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+.config-select__control select {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  width: 100%;
+  box-sizing: border-box;
+  padding-right: 34px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.config-select__control select::-ms-expand {
+  display: none;
+}
+.marketplace-setup-box {
+  border: 1px solid var(--brand);
+  background: var(--brand-sub);
+  border-radius: 10px;
+  padding: 0.85rem 1rem;
+  margin-bottom: 0.9rem;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--text);
+}
+.marketplace-setup-box a,
+.cross-sell-box a {
+  color: var(--brand);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.marketplace-setup-box code {
+  font-size: 0.82em;
+}
+.cross-sell-box {
+  border: 1px solid var(--border);
+  background: var(--card);
+  border-radius: 10px;
+  padding: 0.85rem 1rem;
+  margin-bottom: 0.9rem;
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: var(--text);
+}
+.cross-sell-box__title {
+  font-weight: 700;
+  color: var(--text);
+}
+.cross-sell-box__body {
+  margin: 0.35rem 0 0.55rem;
+  color: var(--text-sub);
+}
+.cross-sell-box__links {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
 }

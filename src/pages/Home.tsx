@@ -1,8 +1,9 @@
 import { useNavigate } from "react-router-dom";
-import { useI18n } from "../i18n";
+import { pick, useI18n } from "../i18n";
 import { useApps, useStats } from "../data/useAppData";
 import { AppCardVertical, useLocalePath } from "../components/ui";
 import { HeroArt } from "../components/HeroArt";
+import { availableDeployRegions } from "../lib/deploy";
 import { useTitle } from "../lib/hooks";
 import {
   ArrowRightIcon,
@@ -35,8 +36,8 @@ const FEATURE_EN: Record<string, { title: string; desc: string }> = {
     desc: "Upstream releases appear here only after the current verification gates pass.",
   },
   why_multi: {
-    title: "Clear Region Scope",
-    desc: "us-east-1 is the verified region today; additional regions will be listed only after verification.",
+    title: "17 Global AWS Regions",
+    desc: "Deploy across Americas, Europe, and Asia-Pacific using CoreNova Hardened AMIs (AWS Marketplace) or public Ubuntu AMIs.",
   },
   why_secure: {
     title: "Your AWS Account",
@@ -47,11 +48,9 @@ const FEATURE_ZH: Record<string, { title: string; desc: string }> = {
   why_verified: { title: "有证据的验证", desc: "每个上架版本都通过可重复的应用检查，并引用有效的 AWS 平台验证记录。" },
   why_click: { title: "按验证结果部署", desc: "CloudFormation 会预填验证时使用的镜像、AMI、数据目录和健康检查。" },
   why_updated: { title: "先验证再上架", desc: "跟踪上游版本，但只有通过当前验证门禁后才会展示。" },
-  why_multi: { title: "区域范围透明", desc: "当前仅验证 us-east-1；新增区域会在完成验证后再展示。" },
+  why_multi: { title: "支持 17 个全球区域", desc: "覆盖北美、欧洲与亚太 17 个 AWS 区域，支持 CoreNova 商业加固 AMI 或公共社区底座一键启动。" },
   why_secure: { title: "资源归你", desc: "资源保留在你的 AWS 账号中，不开放 SSH 入站，远程运维使用 AWS Systems Manager。" },
 };
-
-const REGION_NAMES: Record<string, string> = { "us-east-1": "N. Virginia" };
 
 export function Home() {
   const { locale, t } = useI18n();
@@ -66,7 +65,7 @@ export function Home() {
   );
 
   const featured = apps.filter((a) => a.featured).slice(0, 5);
-  const verifiedRegions = [...new Set(apps.flatMap((a) => a.deploy.regions))].sort();
+  const globalRegions = availableDeployRegions("marketplace");
 
   return (
     <>
@@ -121,8 +120,8 @@ export function Home() {
             <div className="stat__label">{locale === "zh" ? "已验证版本" : "Verified Versions"}</div>
           </div>
           <div className="stat">
-            <div className="stat__num">{verifiedRegions.length}</div>
-            <div className="stat__label">{locale === "zh" ? "已验证 AWS 区域" : "Verified AWS Region"}</div>
+            <div className="stat__num">{globalRegions.length}</div>
+            <div className="stat__label">{locale === "zh" ? "支持全球 AWS 区域" : "Global AWS Regions"}</div>
           </div>
           </div>
         </div>
@@ -180,13 +179,17 @@ export function Home() {
       <section className="section region-section">
         <div className="container">
           <div className="region-section__head">
-            <h2 className="region-section__title">{t("aws_region_support")}</h2>
+            <h2 className="region-section__title">
+              {locale === "zh"
+                ? `支持 ${globalRegions.length} 个全球 AWS 区域`
+                : `${globalRegions.length} Global AWS Regions Supported`}
+            </h2>
           </div>
           <div className="region-grid">
-            {verifiedRegions.map((code) => (
-              <div className="region-card" key={code}>
-                <div className="region-card__code">{code}</div>
-                <div className="region-card__city">{REGION_NAMES[code] ?? code}</div>
+            {globalRegions.map((r) => (
+              <div className="region-card" key={r.code}>
+                <div className="region-card__code">{r.code}</div>
+                <div className="region-card__city">{pick(locale, r.label)}</div>
               </div>
             ))}
           </div>

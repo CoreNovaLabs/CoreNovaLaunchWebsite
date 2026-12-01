@@ -92,6 +92,14 @@ export function Navbar() {
               {t(item.key)}
             </a>
           ))}
+          <a
+            href="https://aws.amazon.com/marketplace/seller-profile?id=seller-kbf3ztbtbdc5o"
+            className="navbar__link"
+            target="_blank"
+            rel="noreferrer"
+          >
+            AWS Marketplace ↗
+          </a>
         </nav>
         <div className="navbar__right">
           <form onSubmit={onSearch} className="navbar__search-wrap">
@@ -132,7 +140,7 @@ export function Navbar() {
           </button>
           <button
             className="navbar__hamburger"
-            aria-label={mobileOpen ? t("close") : t("browse")}
+            aria-label={mobileOpen ? t("close") : locale === "zh" ? "打开导航菜单" : "Open navigation menu"}
             aria-expanded={mobileOpen}
             onClick={() => setMobileOpen((o) => !o)}
           >

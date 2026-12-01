@@ -440,13 +440,13 @@ export function AppDetail() {
                         >
                           <option value="marketplace">
                             {locale === "zh"
-                              ? "CoreNova Ubuntu 22.04 加固版（AWS Marketplace · 推荐）"
-                              : "CoreNova Ubuntu 22.04 Hardened (AWS Marketplace · Recommended)"}
+                              ? "CoreNova Ubuntu 22.04 加固版（AWS Marketplace）"
+                              : "CoreNova Ubuntu 22.04 Hardened (AWS Marketplace)"}
                           </option>
                           <option value="community">
                             {locale === "zh"
-                              ? "Ubuntu 22.04 社区公共镜像（免订阅测试）"
-                              : "Ubuntu 22.04 Public Community AMI (No subscription)"}
+                              ? "Ubuntu 22.04 社区公共镜像（免订阅）"
+                              : "Ubuntu 22.04 Public Community AMI"}
                           </option>
                         </select>
                         <ChevronDownIcon size={15} />
@@ -455,17 +455,7 @@ export function AppDetail() {
                   </div>
 
                   {amiTier === "marketplace" && (
-                    <div
-                      style={{
-                        border: "1px solid rgba(20, 184, 166, 0.35)",
-                        background: "rgba(20, 184, 166, 0.06)",
-                        borderRadius: "10px",
-                        padding: "0.75rem 1rem",
-                        marginBottom: "0.9rem",
-                        fontSize: "0.875rem",
-                        lineHeight: 1.55,
-                      }}
-                    >
+                    <div className="marketplace-setup-box">
                       <strong>
                         {locale === "zh"
                           ? "首次使用 AWS Marketplace 商业加固底座（2 步完成）："
@@ -474,21 +464,21 @@ export function AppDetail() {
                       <div style={{ marginTop: "0.35rem" }}>
                         {locale === "zh" ? (
                           <>
-                            <strong>Step 1：</strong>
-                            <a href={REGION_AMI_MAP.marketplace_base.subscribe_url} target="_blank" rel="noreferrer" style={{ textDecoration: "underline" }}>
-                              前往 AWS Marketplace 一键订阅 CoreNova Ubuntu 22.04 Hardened AMI
+                            <strong>第一步：</strong>
+                            <a href={REGION_AMI_MAP.marketplace_base.subscribe_url} target="_blank" rel="noreferrer">
+                              前往 AWS Marketplace 一键订阅 CoreNova Ubuntu 22.04 加固底座
                             </a>
-                            （仅首次需 10 秒，全站 40+ 应用通用，AWS 账单合并结算）。
+                            （仅首次需 10 秒，全站已验证应用通用，AWS 账单合并结算）。
                             <br />
-                            <strong>Step 2：</strong>点击下方按钮在 <code>{selectedRegion}</code> 一键启动 CloudFormation Stack（自动匹配区域镜像 <code>{deployOptions.amiId}</code>）。
+                            <strong>第二步：</strong>点击下方按钮在 <code>{selectedRegion}</code> 启动部署栈（自动匹配区域镜像 <code>{deployOptions.amiId}</code>）。
                           </>
                         ) : (
                           <>
                             <strong>Step 1:</strong>{" "}
-                            <a href={REGION_AMI_MAP.marketplace_base.subscribe_url} target="_blank" rel="noreferrer" style={{ textDecoration: "underline" }}>
+                            <a href={REGION_AMI_MAP.marketplace_base.subscribe_url} target="_blank" rel="noreferrer">
                               Subscribe once to CoreNova Ubuntu 22.04 Hardened AMI on AWS Marketplace
                             </a>{" "}
-                            (~10s one-time opt-in; works across all 40+ apps with consolidated AWS billing).
+                            (~10s one-time opt-in; works across all verified apps with consolidated AWS billing).
                             <br />
                             <strong>Step 2:</strong> Click Deploy below to launch in <code>{selectedRegion}</code> using regional AMI <code>{deployOptions.amiId}</code>.
                           </>
@@ -498,24 +488,16 @@ export function AppDetail() {
                   )}
 
                   {crossSell && (
-                    <div
-                      style={{
-                        border: "1px solid rgba(148, 163, 184, 0.25)",
-                        borderRadius: "10px",
-                        padding: "0.75rem 1rem",
-                        marginBottom: "0.9rem",
-                        fontSize: "0.875rem",
-                      }}
-                    >
-                      <div style={{ fontWeight: 600 }}>
+                    <div className="cross-sell-box">
+                      <div className="cross-sell-box__title">
                         {pick(locale, crossSell.badge)} · {pick(locale, crossSell.title)}
                       </div>
-                      <p style={{ margin: "0.35rem 0 0.5rem", opacity: 0.9 }}>{pick(locale, crossSell.body)}</p>
-                      <div style={{ display: "flex", gap: "0.9rem", flexWrap: "wrap" }}>
-                        <a href={crossSell.primaryUrl} target="_blank" rel="noreferrer" style={{ textDecoration: "underline", fontWeight: 600 }}>
+                      <p className="cross-sell-box__body">{pick(locale, crossSell.body)}</p>
+                      <div className="cross-sell-box__links">
+                        <a href={crossSell.primaryUrl} target="_blank" rel="noreferrer">
                           {pick(locale, crossSell.primaryCta)} ↗
                         </a>
-                        <a href={crossSell.secondaryUrl} target="_blank" rel="noreferrer" style={{ textDecoration: "underline" }}>
+                        <a href={crossSell.secondaryUrl} target="_blank" rel="noreferrer">
                           {pick(locale, crossSell.secondaryCta)} ↗
                         </a>
                       </div>
@@ -647,7 +629,7 @@ export function AppDetail() {
             <div className="technical-grid">
               <TechnicalCell icon={<PackageIcon size={20} />} label={t("container_port")} value={String(selectedCurrent.deploy.container_port)} copyLabel={t("copy_value")} copiedLabel={t("copied")} />
               <TechnicalCell icon={<CpuIcon size={20} />} label={t("supported_architectures")} value={selectedCurrent.architecture} copyLabel={t("copy_value")} copiedLabel={t("copied")} />
-              <TechnicalCell icon={<HardDriveIcon size={20} />} label="AMI" value={selectedCurrent.ami_id} copyLabel={t("copy_value")} copiedLabel={t("copied")} mono />
+              <TechnicalCell icon={<HardDriveIcon size={20} />} label={`AMI (${selectedRegion})`} value={deployOptions?.amiId ?? selectedCurrent.ami_id} copyLabel={t("copy_value")} copiedLabel={t("copied")} mono />
               <TechnicalCell icon={<PackageIcon size={20} />} label={t("docker_image")} value={selectedCurrent.deploy.docker_image} copyLabel={t("copy_value")} copiedLabel={t("copied")} mono />
             </div>
           </section>

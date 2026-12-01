@@ -42,10 +42,25 @@ const MCP_SECURITY_CARD: CrossSellItem = {
   secondaryUrl: SELLER_URL,
 };
 
+const DEVOPS_AUDIT_CARD: CrossSellItem = {
+  badge: { en: "CoreNova Cloud Audit MCP v1.2.0", zh: "CoreNova 云安全审计 MCP v1.2.0" },
+  title: {
+    en: "Audit AWS IAM, Terraform & EKS manifests in <15ms",
+    zh: "15ms 内静态审计 AWS IAM、Terraform 与 EKS 配置",
+  },
+  body: {
+    en: "Catch wildcard IAM PassRole privilege escalation, public SSH/DB security groups, and EKS hostPath/CAP_SYS_ADMIN risks via MCP or GitHub Code Scanning SARIF 2.1.0 PR gates—zero data retention.",
+    zh: "通过本地 MCP 与 GitHub Code Scanning SARIF 2.1.0 PR 门禁，实时拦截 IAM 间接提权、公网 SSH/DB 端口与 EKS Pod 越权风险，零数据留存。",
+  },
+  primaryCta: { en: "Read Cloud Audit v1.2.0 Docs", zh: "查看 Cloud Audit v1.2.0 文档" },
+  primaryUrl: "https://docs.corenovacloud.com/cloud-audit-mcp/",
+  secondaryCta: { en: "AWS Marketplace Portfolio", zh: "浏览 AWS Marketplace 店铺" },
+  secondaryUrl: SELLER_URL,
+};
+
 export function crossSellForApp(slug: string): CrossSellItem | null {
   if (slug === "open-webui" || slug === "ollama") return AI_SANDBOX_CARD;
-  if (["n8n", "grafana", "gitea", "portainer", "code-server", "metabase", "nocodb"].includes(slug)) {
-    return MCP_SECURITY_CARD;
-  }
+  if (["n8n", "nocodb", "metabase"].includes(slug)) return MCP_SECURITY_CARD;
+  if (["grafana", "gitea", "portainer", "code-server"].includes(slug)) return DEVOPS_AUDIT_CARD;
   return null;
 }

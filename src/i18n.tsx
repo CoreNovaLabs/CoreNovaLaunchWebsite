@@ -364,7 +364,7 @@ const zh: Dict = {
   recommended_configuration: "推荐配置",
   custom_configuration: "自定义配置",
   customize_configuration: "自定义配置",
-  customize_configuration_hint: "可调整版本、区域和资源规格；扩容后的资源组合未单独验证。",
+  customize_configuration_hint: "可调整版本和计算/存储资源规格；扩容后的资源组合未单独验证。",
   restore_recommended_configuration: "恢复推荐资源",
   container_port: "容器端口",
   docker_image: "容器镜像",
