@@ -1,0 +1,52 @@
+{
+  "updated_at": "2026-12-01T10:00:00Z",
+  "marketplace_base": {
+    "entity_id": "prod-hqk6nphpcucgk",
+    "product_code": "14jwxtqh3ppemj70m6kczctl5",
+    "name": "Ubuntu 22.04 LTS Hardened AMI (CoreNova)",
+    "arch": "x86_64",
+    "subscribe_url": "https://aws.amazon.com/marketplace/seller-profile?id=seller-kbf3ztbtbdc5o",
+    "regions": {
+      "ap-northeast-1": "ami-015423321cdf8c285",
+      "ap-northeast-2": "ami-00dc5d006be2a5fe7",
+      "ap-northeast-3": "ami-0b1ebc3f8974be9a5",
+      "ap-south-1": "ami-06519fc28763d8ba2",
+      "ap-southeast-1": "ami-0175e2c37312b0a2f",
+      "ap-southeast-2": "ami-0b04c9893cfd79d87",
+      "ca-central-1": "ami-0f0eda8285c3c4d51",
+      "eu-central-1": "ami-0b32027f60e023edc",
+      "eu-north-1": "ami-02ed3b663cc404b31",
+      "eu-west-1": "ami-065e95a929e4ae0ca",
+      "eu-west-2": "ami-0b6ca537a93691217",
+      "eu-west-3": "ami-0ab00ebaae8272b01",
+      "sa-east-1": "ami-00daa764cd8da72b1",
+      "us-east-1": "ami-0e54138f58dd1fe3f",
+      "us-east-2": "ami-0eb1357a2360d9956",
+      "us-west-1": "ami-027ece05a82e1b740",
+      "us-west-2": "ami-058988f56a93f39d9"
+    }
+  },
+  "community_base": {
+    "name": "Ubuntu 22.04 LTS (Public Community)",
+    "arch": "x86_64",
+    "regions": {
+      "ap-northeast-1": "ami-0ef4e7e15038aff93",
+      "ap-northeast-2": "ami-05c9f734cdafdd03a",
+      "ap-northeast-3": "ami-0503034fca2124f25",
+      "ap-south-1": "ami-045869cb369530f10",
+      "ap-southeast-1": "ami-0907cd14875b2f741",
+      "ap-southeast-2": "ami-03f8d2d8d62d4f56a",
+      "ca-central-1": "ami-069e7c25bbef9f771",
+      "eu-central-1": "ami-0ad2ca3c3efa609af",
+      "eu-north-1": "ami-0cb7634eca5bc8a98",
+      "eu-west-1": "ami-0164f87ffaeffda3c",
+      "eu-west-2": "ami-0dd03e7c74c1c98c7",
+      "eu-west-3": "ami-0d78ab492e57e9045",
+      "sa-east-1": "ami-0bba941dc2c04cd2a",
+      "us-east-1": "ami-0a05aade45bada4cf",
+      "us-east-2": "ami-0792b74e161bd675f",
+      "us-west-1": "ami-0c79d6f143f2132b8",
+      "us-west-2": "ami-0de35caf5d94db6e7"
+    }
+  }
+}

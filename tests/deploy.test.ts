@@ -4,10 +4,12 @@ import type { AppCurrent, Deploy } from "../src/data/types.ts";
 import { appFaq } from "../src/data/faq.ts";
 
 import {
+  availableDeployRegions,
   buildDeployUrl,
   hasVerifiedRuntimeContract,
   ONE_CLICK_TEMPLATE_URL,
   productionCheckLabels,
+  resolveDeployOptions,
   selectableDataVolumes,
   selectableInstanceTypes,
   stackNameFor,
@@ -260,4 +262,30 @@ test("production-check scope line only appears for declared records", () => {
     productionCheckLabels({ ...current.deploy, production_contract: { checks: [] } } as never, t),
     null
   );
+});
+
+test("multi-region resolver maps 17 global regions accurately for both marketplace and community AMI tiers", () => {
+  const mpRegions = availableDeployRegions("marketplace");
+  const pubRegions = availableDeployRegions("community");
+  assert.ok(mpRegions.length >= 17);
+  assert.ok(pubRegions.length >= 17);
+
+  const base = verifiedDeployOptions(current, "sha256:abc123")!;
+  for (const r of ["us-east-1", "us-west-2", "eu-central-1", "ap-southeast-1", "ap-northeast-1"]) {
+    const mpOpts = resolveDeployOptions(base, r, "marketplace");
+    const pubOpts = resolveDeployOptions(base, r, "community");
+    assert.equal(mpOpts.region, r);
+    assert.equal(pubOpts.region, r);
+    assert.match(mpOpts.amiId, /^ami-[0-9a-f]+$/);
+    assert.match(pubOpts.amiId, /^ami-[0-9a-f]+$/);
+    assert.notEqual(mpOpts.amiId, pubOpts.amiId);
+
+    const mpUrl = new URL(buildDeployUrl(mpOpts));
+    assert.equal(mpUrl.hostname, `${r}.console.aws.amazon.com`);
+    assert.equal(mpUrl.searchParams.get("region"), r);
+    const params = new URLSearchParams(mpUrl.hash.split("?")[1]);
+    assert.equal(params.get("param_AmiId"), mpOpts.amiId);
+  }
+
+  assert.throws(() => resolveDeployOptions(base, "xx-invalid-9", "marketplace"), /No verified marketplace AMI/);
 });

@@ -1,5 +1,29 @@
 import type { AppCurrent } from "../data/types";
+import { REGION_AMI_MAP, REGION_CATALOG, type AmiTier, type RegionInfo } from "../data/regionAmiMap.ts";
 import { deploymentHold } from "./deploymentSafety.ts";
+
+export type { AmiTier, RegionInfo };
+export { REGION_AMI_MAP, REGION_CATALOG };
+
+export function availableDeployRegions(tier: AmiTier = "marketplace"): RegionInfo[] {
+  const map = tier === "marketplace" ? REGION_AMI_MAP.marketplace_base.regions : REGION_AMI_MAP.community_base.regions;
+  return REGION_CATALOG.filter((r) => Boolean(map[r.code]));
+}
+
+export function resolveRegionAmi(region: string, tier: AmiTier, fallbackRegion?: string, fallbackAmi?: string): string | null {
+  const map = tier === "marketplace" ? REGION_AMI_MAP.marketplace_base.regions : REGION_AMI_MAP.community_base.regions;
+  if (map[region]) return map[region];
+  if (tier === "community" && fallbackRegion === region && fallbackAmi) return fallbackAmi;
+  return null;
+}
+
+export function resolveDeployOptions(base: DeployOptions, region: string, tier: AmiTier): DeployOptions {
+  const amiId = resolveRegionAmi(region, tier, base.region, base.amiId);
+  if (!amiId) {
+    throw new Error(`No verified ${tier} AMI available for region: ${region}`);
+  }
+  return { ...base, region, amiId };
+}
 
 // one-click 模板的公开分发 URL（deployment-contract.md §2.4）。
 //

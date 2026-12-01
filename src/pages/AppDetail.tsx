@@ -25,15 +25,20 @@ import {
 } from "../components/ui";
 import { CATEGORIES } from "../data/categories";
 import { appFaq } from "../data/faq";
+import { crossSellForApp } from "../data/marketplaceCrossSell";
 import type { AppVersionRecord } from "../data/types";
 import { orderedScreenshots, useApp, useStars, useVersions } from "../data/useAppData";
 import { pick, useI18n } from "../i18n";
 import {
+  availableDeployRegions,
   buildDeployUrl,
   productionCheckLabels,
+  REGION_AMI_MAP,
+  resolveDeployOptions,
   selectableDataVolumes,
   selectableInstanceTypes,
   verifiedDeployOptions,
+  type AmiTier,
 } from "../lib/deploy";
 import { deploymentHold } from "../lib/deploymentSafety";
 import { formatDate } from "../lib/format";
@@ -54,7 +59,8 @@ export function AppDetail() {
   const [activeTab, setActiveTab] = useState<string>(TABS[0]);
   const [deployMsg, setDeployMsg] = useState("");
   const [selectedVersion, setSelectedVersion] = useState(app?.app_version ?? "");
-  const [selectedRegion, setSelectedRegion] = useState(app?.deploy.regions[0] ?? app?.region ?? "");
+  const [amiTier, setAmiTier] = useState<AmiTier>("marketplace");
+  const [selectedRegion, setSelectedRegion] = useState(app?.deploy.regions[0] ?? app?.region ?? "us-east-1");
   const [selectedInstance, setSelectedInstance] = useState(app?.deploy.instance_type ?? "");
   const [selectedDataVolume, setSelectedDataVolume] = useState(app?.deploy.data_volume_gb ?? 0);
 
@@ -166,6 +172,8 @@ export function AppDetail() {
       : selectedCurrent.deploy.data_volume_gb !== undefined
         ? [selectedCurrent.deploy.data_volume_gb]
         : [];
+  const regionOptions = availableDeployRegions(amiTier);
+  const crossSell = crossSellForApp(app.app);
   const isVerifiedDefault = Boolean(
     verifiedDefault &&
       selectedRegion === verifiedDefault.region &&
@@ -173,12 +181,15 @@ export function AppDetail() {
       selectedDataVolume === verifiedDefault.dataVolumeGb
   );
   const deployOptions = verifiedDefault
-    ? {
-        ...verifiedDefault,
-        region: selectedRegion,
-        instanceType: selectedInstance,
-        dataVolumeGb: selectedDataVolume,
-      }
+    ? resolveDeployOptions(
+        {
+          ...verifiedDefault,
+          instanceType: selectedInstance,
+          dataVolumeGb: selectedDataVolume,
+        },
+        selectedRegion,
+        amiTier
+      )
     : null;
   const cost = isVerifiedDefault ? selectedCurrent.deploy.cost_estimate : undefined;
   const sourceRepo = latestRecord?.manifest.release.source_repo;
@@ -402,6 +413,115 @@ export function AppDetail() {
                     <div><dt>{t("data_volume_label")}</dt><dd>{noDataVolume ? t("no_app_data_volume") : `${selectedDataVolume} GB`}</dd></div>
                   </dl>
 
+                  <div className="deploy-configurator__fields" style={{ marginTop: "1rem", marginBottom: "0.75rem" }}>
+                    <label className="config-select">
+                      <span>{locale === "zh" ? `AWS 区域（支持 ${regionOptions.length} 个全球区域）` : `AWS Region (${regionOptions.length} global regions)`}</span>
+                      <span className="config-select__control">
+                        <select
+                          value={selectedRegion}
+                          onChange={(event) => { setSelectedRegion(event.target.value); setDeployMsg(""); }}
+                        >
+                          {regionOptions.map((r) => (
+                            <option key={r.code} value={r.code}>
+                              {r.code} — {pick(locale, r.label)}
+                            </option>
+                          ))}
+                        </select>
+                        <ChevronDownIcon size={15} />
+                      </span>
+                    </label>
+
+                    <label className="config-select">
+                      <span>{locale === "zh" ? "底座加固镜像模式" : "Base AMI Tier"}</span>
+                      <span className="config-select__control">
+                        <select
+                          value={amiTier}
+                          onChange={(event) => { setAmiTier(event.target.value as AmiTier); setDeployMsg(""); }}
+                        >
+                          <option value="marketplace">
+                            {locale === "zh"
+                              ? "CoreNova Ubuntu 22.04 加固版（AWS Marketplace · 推荐）"
+                              : "CoreNova Ubuntu 22.04 Hardened (AWS Marketplace · Recommended)"}
+                          </option>
+                          <option value="community">
+                            {locale === "zh"
+                              ? "Ubuntu 22.04 社区公共镜像（免订阅测试）"
+                              : "Ubuntu 22.04 Public Community AMI (No subscription)"}
+                          </option>
+                        </select>
+                        <ChevronDownIcon size={15} />
+                      </span>
+                    </label>
+                  </div>
+
+                  {amiTier === "marketplace" && (
+                    <div
+                      style={{
+                        border: "1px solid rgba(20, 184, 166, 0.35)",
+                        background: "rgba(20, 184, 166, 0.06)",
+                        borderRadius: "10px",
+                        padding: "0.75rem 1rem",
+                        marginBottom: "0.9rem",
+                        fontSize: "0.875rem",
+                        lineHeight: 1.55,
+                      }}
+                    >
+                      <strong>
+                        {locale === "zh"
+                          ? "首次使用 AWS Marketplace 商业加固底座（2 步完成）："
+                          : "First-time AWS Marketplace Base AMI setup (2 quick steps):"}
+                      </strong>
+                      <div style={{ marginTop: "0.35rem" }}>
+                        {locale === "zh" ? (
+                          <>
+                            <strong>Step 1：</strong>
+                            <a href={REGION_AMI_MAP.marketplace_base.subscribe_url} target="_blank" rel="noreferrer" style={{ textDecoration: "underline" }}>
+                              前往 AWS Marketplace 一键订阅 CoreNova Ubuntu 22.04 Hardened AMI
+                            </a>
+                            （仅首次需 10 秒，全站 40+ 应用通用，AWS 账单合并结算）。
+                            <br />
+                            <strong>Step 2：</strong>点击下方按钮在 <code>{selectedRegion}</code> 一键启动 CloudFormation Stack（自动匹配区域镜像 <code>{deployOptions.amiId}</code>）。
+                          </>
+                        ) : (
+                          <>
+                            <strong>Step 1:</strong>{" "}
+                            <a href={REGION_AMI_MAP.marketplace_base.subscribe_url} target="_blank" rel="noreferrer" style={{ textDecoration: "underline" }}>
+                              Subscribe once to CoreNova Ubuntu 22.04 Hardened AMI on AWS Marketplace
+                            </a>{" "}
+                            (~10s one-time opt-in; works across all 40+ apps with consolidated AWS billing).
+                            <br />
+                            <strong>Step 2:</strong> Click Deploy below to launch in <code>{selectedRegion}</code> using regional AMI <code>{deployOptions.amiId}</code>.
+                          </>
+                        )}
+                      </div>
+                    </div>
+                  )}
+
+                  {crossSell && (
+                    <div
+                      style={{
+                        border: "1px solid rgba(148, 163, 184, 0.25)",
+                        borderRadius: "10px",
+                        padding: "0.75rem 1rem",
+                        marginBottom: "0.9rem",
+                        fontSize: "0.875rem",
+                      }}
+                    >
+                      <div style={{ fontWeight: 600 }}>
+                        {pick(locale, crossSell.badge)} · {pick(locale, crossSell.title)}
+                      </div>
+                      <p style={{ margin: "0.35rem 0 0.5rem", opacity: 0.9 }}>{pick(locale, crossSell.body)}</p>
+                      <div style={{ display: "flex", gap: "0.9rem", flexWrap: "wrap" }}>
+                        <a href={crossSell.primaryUrl} target="_blank" rel="noreferrer" style={{ textDecoration: "underline", fontWeight: 600 }}>
+                          {pick(locale, crossSell.primaryCta)} ↗
+                        </a>
+                        <a href={crossSell.secondaryUrl} target="_blank" rel="noreferrer" style={{ textDecoration: "underline" }}>
+                          {pick(locale, crossSell.secondaryCta)} ↗
+                        </a>
+                      </div>
+                    </div>
+                  )}
+
                   <details className="deployment-customize">
                     <summary>
                       <span>{t("customize_configuration")}</span>
@@ -421,18 +541,6 @@ export function AppDetail() {
                               <option key={record.current.app_version} value={record.current.app_version}>
                                 {record.current.app_version}
                               </option>
-                            ))}
-                          </select>
-                          <ChevronDownIcon size={15} />
-                        </span>
-                      </label>
-
-                      <label className="config-select">
-                        <span>{t("aws_regions")}</span>
-                        <span className="config-select__control">
-                          <select value={selectedRegion} onChange={(event) => { setSelectedRegion(event.target.value); setDeployMsg(""); }} disabled={selectedCurrent.deploy.regions.length <= 1}>
-                            {selectedCurrent.deploy.regions.map((region) => (
-                              <option key={region} value={region}>{region}</option>
                             ))}
                           </select>
                           <ChevronDownIcon size={15} />

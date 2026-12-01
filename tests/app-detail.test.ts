@@ -124,14 +124,13 @@ for (const app of snapshot.apps.filter((item) => item.health === "passed")) {
       const selects = [...customize.matchAll(/<select([^>]*)>([\s\S]*?)<\/select>/g)];
       const choices = [
         versions.filter((record) => verifiedDeployOptions(record.website, record.container.digest)).map((record) => record.app_version),
-        current.deploy.regions,
         selectableInstanceTypes(options.instanceType),
         selectableDataVolumes(options.dataVolumeGb).map(String),
       ];
-      const defaults = [options.appVersion, options.region, options.instanceType, String(options.dataVolumeGb)];
-      const selectCount = options.persistence === "none" ? 3 : 4;
-      assert.equal(selects.length, selectCount);
-      assert.equal([...html.matchAll(/<select\b/g)].length, selectCount);
+      const defaults = [options.appVersion, options.instanceType, String(options.dataVolumeGb)];
+      const customizeSelectCount = options.persistence === "none" ? 2 : 3;
+      assert.equal(selects.length, customizeSelectCount);
+      assert.equal([...html.matchAll(/<select\b/g)].length, customizeSelectCount + 2);
       selects.forEach((select, index) => {
         const items = [...select[2].matchAll(/<option([^>]*)value="([^"]+)"([^>]*)>/g)];
         assert.deepEqual(items.map((item) => item[2]), choices[index]);
@@ -209,7 +208,7 @@ test("AppDetail none SSR hides disk sizing, explains storage/charges and keeps i
       assert.ok(customize);
       assert.ok(summary.includes(locale === "en" ? "No application data disk" : "无应用数据盘"));
       assert.doesNotMatch(summary, /\bGB\b|undefined/);
-      assert.equal([...customize.matchAll(/<select\b/g)].length, 3);
+      assert.equal([...customize.matchAll(/<select\b/g)].length, 2);
       assert.doesNotMatch(customize, /\bGB\b/);
       assert.match(html, /deploy-configurator__status is-verified/);
       assert.ok(html.includes(copy[locale].costFallback));
