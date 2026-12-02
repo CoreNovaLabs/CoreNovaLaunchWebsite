@@ -128,6 +128,18 @@ export function DeployGuide({ app }: { app: AppCurrent }) {
         <a href={l("/docs/verification/")} className="link-blue">{t("deploy_access_help")}</a>
       </div>
       <div className="deploy-guide__notes">
+        <h4>{t("deploy_zero_inbound_title")}</h4>
+        <p>{t("deploy_zero_inbound_body")}</p>
+        <a
+          href="https://docs.corenovacloud.com/hardened-amis/#zero-inbound-browser-access"
+          target="_blank"
+          rel="noreferrer"
+          className="link-blue"
+        >
+          {t("deploy_zero_inbound_link")}
+        </a>
+      </div>
+      <div className="deploy-guide__notes">
         <h4>{t("deploy_failure_title")}</h4>
         <ul>
           <li>{t("deploy_failure_stack")}</li>

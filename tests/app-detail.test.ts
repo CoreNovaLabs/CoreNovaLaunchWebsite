@@ -173,6 +173,8 @@ test("DeployGuide binds the verification evidence to the one-click template revi
   assert.ok(html.includes("deploy-guide__meta"));
   assert.ok(html.includes("f14bc41"));
   assert.ok(html.includes("corenova-one-click.template.yaml"));
+  assert.ok(html.includes("https://docs.corenovacloud.com/hardened-amis/#zero-inbound-browser-access"));
+  assert.ok(html.includes("Zero-inbound browser access"));
 });
 
 test("AppDetail none SSR hides disk sizing, explains storage/charges and keeps incomplete evidence disabled", async () => {
