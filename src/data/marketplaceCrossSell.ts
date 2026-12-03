@@ -27,32 +27,32 @@ const AI_SANDBOX_CARD: CrossSellItem = {
 };
 
 const MCP_SECURITY_CARD: CrossSellItem = {
-  badge: { en: "CoreNova Enterprise MCP", zh: "CoreNova 企业级安全 MCP" },
+  badge: { en: "In-VPC Zero-Egress & Remote MCP", zh: "企业级 In-VPC 零出网 & Remote MCP" },
   title: {
-    en: "Protect your AI workflows & AWS IAM in <15ms",
-    zh: "15ms 内守护你的 AI 工作流与 AWS 云安全",
+    en: "Scrub RAG docs In-VPC & guard AI prompts in <15ms",
+    zh: "In-VPC 脱敏 RAG 文档 & 15ms 守护 AI 提示词与云安全",
   },
   body: {
-    en: "Pair this deployment with CoreNova AI Guard (PII & prompt-injection firewall) and Cloud Audit MCP v1.2.0 (SARIF 2.1.0 GitHub PR gate). Zero data retention, consolidated AWS Marketplace billing.",
-    zh: "搭配 CoreNova AI Guard（PII 与提示注入防火墙）和 Cloud Audit MCP v1.2.0（SARIF 2.1.0 GitHub PR 门禁），零数据留存，全部通过 AWS Marketplace 统一结算。",
+    en: "Deploy Doc & PII Redaction MCP v1.1.0 ($79/mo In-VPC for PDF/DOCX/XLSX hidden sheets) or AI Guard ($99/mo In-VPC / $29 SaaS) + Cloud Audit v1.4.0 (Bedrock cost bounds + SARIF 2.1.0), billed via AWS Marketplace.",
+    zh: "在您自己的 VPC 部署 Doc & PII 脱敏 MCP v1.1.0（$79/月，含 Excel 隐藏表/元数据）或 AI Guard MCP（$99/月 In-VPC / $29 SaaS）与 Cloud Audit v1.4.0（Bedrock 成本防线 + SARIF 2.1.0），AWS Marketplace 统一结算。",
   },
-  primaryCta: { en: "Explore AI Guard & Cloud Audit Docs", zh: "查看 AI Guard 与云审计文档" },
-  primaryUrl: "https://docs.corenovacloud.com/",
+  primaryCta: { en: "Explore In-VPC MCP Docs", zh: "查看 In-VPC MCP 文档" },
+  primaryUrl: "https://docs.corenovacloud.com/doc-pii-mcp/",
   secondaryCta: { en: "AWS Marketplace Portfolio", zh: "浏览 AWS Marketplace 店铺" },
   secondaryUrl: SELLER_URL,
 };
 
 const DEVOPS_AUDIT_CARD: CrossSellItem = {
-  badge: { en: "CoreNova Cloud Audit MCP v1.2.0", zh: "CoreNova 云安全审计 MCP v1.2.0" },
+  badge: { en: "CoreNova Cloud Audit MCP v1.4.0", zh: "CoreNova 云安全审计 MCP v1.4.0" },
   title: {
-    en: "Audit AWS IAM, Terraform & EKS manifests in <15ms",
-    zh: "15ms 内静态审计 AWS IAM、Terraform 与 EKS 配置",
+    en: "Audit AWS IAM, Bedrock costs, S3+KMS & EKS in <15ms",
+    zh: "15ms 审计 AWS IAM、Bedrock 成本边界、S3+KMS 与 EKS",
   },
   body: {
-    en: "Catch wildcard IAM PassRole privilege escalation, public SSH/DB security groups, and EKS hostPath/CAP_SYS_ADMIN risks via MCP or GitHub Code Scanning SARIF 2.1.0 PR gates—zero data retention.",
-    zh: "通过本地 MCP 与 GitHub Code Scanning SARIF 2.1.0 PR 门禁，实时拦截 IAM 间接提权、公网 SSH/DB 端口与 EKS Pod 越权风险，零数据留存。",
+    en: "Catch Bedrock cost bombs, cross-account S3+KMS+AssumeRole leaks, IAM PassRole escalation, and EKS hostPath risks via 3s online sandbox, MCP, or GitHub SARIF 2.1.0 PR gates—zero data retention.",
+    zh: "通过 3 秒在线沙箱、本地 MCP 与 GitHub SARIF 2.1.0 PR 门禁，拦截 Bedrock 天价调用风险、跨账号 S3+KMS 越权与 IAM/EKS 漏洞，零数据留存。",
   },
-  primaryCta: { en: "Read Cloud Audit v1.2.0 Docs", zh: "查看 Cloud Audit v1.2.0 文档" },
+  primaryCta: { en: "Read Cloud Audit v1.4.0 Docs", zh: "查看 Cloud Audit v1.4.0 文档" },
   primaryUrl: "https://docs.corenovacloud.com/cloud-audit-mcp/",
   secondaryCta: { en: "AWS Marketplace Portfolio", zh: "浏览 AWS Marketplace 店铺" },
   secondaryUrl: SELLER_URL,

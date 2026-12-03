@@ -20,9 +20,87 @@ function Shell() {
     s.src = "https://static.cloudflareinsights.com/beacon.min.js";
     s.dataset.cfBeacon = JSON.stringify({ token: CF_WEB_ANALYTICS_TOKEN });
     document.head.appendChild(s);
-    return () => {
+    useEffect(() => {
+    const onClick = (event: MouseEvent) => {
+      const target = event.target as HTMLElement | null;
+      const anchor = target?.closest?.('a[href*="aws.amazon.com/marketplace"]') as HTMLAnchorElement | null;
+      if (!anchor) return;
+      const params = new URLSearchParams(window.location.search);
+      let refHost = "";
+      try {
+        refHost = document.referrer ? new URL(document.referrer).hostname : "";
+      } catch {
+        refHost = "";
+      }
+      const appMatch = window.location.pathname.match(/\/apps\/([^/]+)/);
+      const sku =
+        anchor.getAttribute("data-marketplace-sku") ||
+        (appMatch ? `launch:${appMatch[1]}` : window.location.pathname.replace(/^\/|\/$/g, "") || "seller-profile");
+      const payload = JSON.stringify({
+        event_type: "marketplace_click",
+        site: "launch",
+        sku,
+        page_path: window.location.pathname,
+        utm_source: params.get("utm_source") || "",
+        utm_medium: params.get("utm_medium") || "",
+        utm_campaign: params.get("utm_campaign") || "",
+        referrer_host: refHost,
+      });
+      if (navigator.sendBeacon) {
+        navigator.sendBeacon("https://guard.corenovacloud.com/v1/track", payload);
+      } else if (window.fetch) {
+        window.fetch("https://guard.corenovacloud.com/v1/track", {
+          method: "POST",
+          body: payload,
+          keepalive: true,
+        }).catch(() => {});
+      }
+    };
+    document.addEventListener("click", onClick);
+    return () => document.removeEventListener("click", onClick);
+  }, []);
+  return () => {
       s.remove();
     };
+  }, []);
+  useEffect(() => {
+    const onClick = (event: MouseEvent) => {
+      const target = event.target as HTMLElement | null;
+      const anchor = target?.closest?.('a[href*="aws.amazon.com/marketplace"]') as HTMLAnchorElement | null;
+      if (!anchor) return;
+      const params = new URLSearchParams(window.location.search);
+      let refHost = "";
+      try {
+        refHost = document.referrer ? new URL(document.referrer).hostname : "";
+      } catch {
+        refHost = "";
+      }
+      const appMatch = window.location.pathname.match(/\/apps\/([^/]+)/);
+      const sku =
+        anchor.getAttribute("data-marketplace-sku") ||
+        (appMatch ? `launch:${appMatch[1]}` : window.location.pathname.replace(/^\/|\/$/g, "") || "seller-profile");
+      const payload = JSON.stringify({
+        event_type: "marketplace_click",
+        site: "launch",
+        sku,
+        page_path: window.location.pathname,
+        utm_source: params.get("utm_source") || "",
+        utm_medium: params.get("utm_medium") || "",
+        utm_campaign: params.get("utm_campaign") || "",
+        referrer_host: refHost,
+      });
+      if (navigator.sendBeacon) {
+        navigator.sendBeacon("https://guard.corenovacloud.com/v1/track", payload);
+      } else if (window.fetch) {
+        window.fetch("https://guard.corenovacloud.com/v1/track", {
+          method: "POST",
+          body: payload,
+          keepalive: true,
+        }).catch(() => {});
+      }
+    };
+    document.addEventListener("click", onClick);
+    return () => document.removeEventListener("click", onClick);
   }, []);
   return (
     <>
