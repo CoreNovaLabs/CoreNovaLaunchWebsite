@@ -5,7 +5,7 @@
     "product_code": "14jwxtqh3ppemj70m6kczctl5",
     "name": "Ubuntu 22.04 LTS Hardened AMI (CoreNova)",
     "arch": "x86_64",
-    "subscribe_url": "https://aws.amazon.com/marketplace/seller-profile?id=seller-kbf3ztbtbdc5o",
+    "subscribe_url": "https://aws.amazon.com/marketplace/pp/prodview-u66ma5qrdkvtw",
     "regions": {
       "ap-northeast-1": "ami-015423321cdf8c285",
       "ap-northeast-2": "ami-00dc5d006be2a5fe7",

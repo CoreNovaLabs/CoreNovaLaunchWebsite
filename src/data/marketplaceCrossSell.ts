@@ -8,8 +8,6 @@ export interface CrossSellItem {
   secondaryUrl: string;
 }
 
-const SELLER_URL = "https://aws.amazon.com/marketplace/seller-profile?id=seller-kbf3ztbtbdc5o";
-
 const AI_SANDBOX_CARD: CrossSellItem = {
   badge: { en: "Turnkey Production AI AMI", zh: "开箱即用生产级私有 AI 镜像" },
   title: {
@@ -20,8 +18,8 @@ const AI_SANDBOX_CARD: CrossSellItem = {
     en: "Deploy CoreNova Private AI Sandbox (Open WebUI + Ollama + vLLM) or Ubuntu 22.04 Hardened GPU CUDA AMI directly from AWS Marketplace—with zero-SSH SSM access and consolidated AWS billing.",
     zh: "直接通过 AWS Marketplace 启动 CoreNova Private AI Sandbox（Open WebUI + Ollama + vLLM）或 GPU CUDA 加固镜像，免 SSH（纯 SSM）接入，AWS 账单合并结算。",
   },
-  primaryCta: { en: "View AI & GPU AMIs on AWS Marketplace", zh: "前往 AWS Marketplace 订阅 AI/GPU 镜像" },
-  primaryUrl: SELLER_URL,
+  primaryCta: { en: "View Private AI Sandbox on AWS Marketplace", zh: "前往 AWS Marketplace 订阅私有 AI 镜像" },
+  primaryUrl: "https://aws.amazon.com/marketplace/pp/prodview-os7kg3e24oqpw",
   secondaryCta: { en: "Read Hardened AMI Docs", zh: "查看生产镜像文档" },
   secondaryUrl: "https://docs.corenovacloud.com/hardened-amis/",
 };
@@ -38,8 +36,8 @@ const MCP_SECURITY_CARD: CrossSellItem = {
   },
   primaryCta: { en: "Explore In-VPC MCP Docs", zh: "查看 In-VPC MCP 文档" },
   primaryUrl: "https://docs.corenovacloud.com/doc-pii-mcp/",
-  secondaryCta: { en: "AWS Marketplace Portfolio", zh: "浏览 AWS Marketplace 店铺" },
-  secondaryUrl: SELLER_URL,
+  secondaryCta: { en: "Subscribe Doc & PII MCP ($79/mo)", zh: "订阅 Doc & PII MCP ($79/月)" },
+  secondaryUrl: "https://aws.amazon.com/marketplace/pp/prodview-ri7sjmiuiafbq",
 };
 
 const DEVOPS_AUDIT_CARD: CrossSellItem = {
@@ -54,8 +52,8 @@ const DEVOPS_AUDIT_CARD: CrossSellItem = {
   },
   primaryCta: { en: "Read Cloud Audit v1.4.0 Docs", zh: "查看 Cloud Audit v1.4.0 文档" },
   primaryUrl: "https://docs.corenovacloud.com/cloud-audit-mcp/",
-  secondaryCta: { en: "AWS Marketplace Portfolio", zh: "浏览 AWS Marketplace 店铺" },
-  secondaryUrl: SELLER_URL,
+  secondaryCta: { en: "Subscribe Cloud Audit SaaS ($29/mo)", zh: "订阅 Cloud Audit SaaS ($29/月)" },
+  secondaryUrl: "https://aws.amazon.com/marketplace/pp/prodview-sznn657iabktu",
 };
 
 export function crossSellForApp(slug: string): CrossSellItem | null {
